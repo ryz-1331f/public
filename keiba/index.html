@@ -7,7 +7,6 @@
         <link rel="stylesheet" href="../assets/css/default.css">
         <link rel="stylesheet" href="../assets/css/hamburgerMenu.css">
         <link rel="icon" href="./assets/img/keiso-favicon.png">
-        <script src="../assets/js/hamburgerMenues.js"></script>
         <script src="./assets/bf.js"></script>
         <script src="./accounts/users.js"></script>
         <script src="./assets/isLogined.js"></script>
@@ -21,16 +20,7 @@
                 <span class="bar"></span>
             </button>
         </header>
-        <div class="menues" id="hamburgerMenues">
-            <div>
-                <h2>メニュー</h2>
-                <button class="aMenuLink" onclick="goToLink('./keiso-taisaku/')">競馬総合テスト対策</button>
-                <br>
-                <button class="aMenuLink" onclick="goToLink('./bakenGenerator/')">馬券ジェネレーター</button>
-                <br>
-                <button class="aMenuLink" onclick="goToLink('.https://ryz-1331f.github.io/public/keiba/accounts/assignment.html')">権限制御</button>
-            </div>
-        </div>
+        <div class="menues" id="hamburgerMenues"></div>
         <div class="mainContents">
             <h1>競馬総合</h1>
             <h2>メニュー</h2>
@@ -40,5 +30,6 @@
             <br>
             <button class="aMenuLink" onclick="goToLink('/public/keiba/accounts/assignment.html')">権限制御</button>
         </div>
+        <script src="../assets/js/hamburgerMenues.js"></script>
     </body>
 </html>

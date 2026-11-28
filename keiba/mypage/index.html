@@ -1,13 +1,44 @@
 <!DOCTYPE html>
 <html lang="ja">
+    <!--RRP更新済み-->
     <head>
         <title>マイページ</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-Width,initial-scale=1.0,user-scalable=no">
-        <link rel="stylesheet" href="../../assets/css/default.css">
-        <link rel="stylesheet" href="../../assets/css/hamburgerMenu.css">
-        <script src="../accounts/users.js"></script>
-        <script src="../assets/isLogined.js"></script>
+        <link rel="stylesheet" href="/public/assets/css/default.css">
+        <link rel="stylesheet" href="/public/assets/css/hamburgerMenu.css">
+        <script src="/public/keiba/accounts/users.js"></script>
+        <script src="/public/keiba/assets/bf.js"></script>
+        <script src="/public/keiba/assets/isLogined.js"></script>
+        <script src="/public/keiba/accounts/userData/examScore.js"></script>
+        <style>
+            .accountDisplay {
+                display: flex;
+                height:100px;
+                width:auto;
+                max-width: 500px;
+                align-items: center;
+                /*justify-content: center;*/
+                background:#eee;
+                padding: 10px;
+                padding-left:20px;
+                border-radius: 100px;
+            }
+            .accDisFav {
+                height: 80px;
+                width: 80px;
+                margin-right: 20px;
+                border-radius: 40px;
+            }
+            .detailResultOfLastestExam {
+                background:#eee;
+                padding:0.3rem;
+                padding-left:1rem;
+                padding-right:1.5rem;
+                border-radius:30px;
+
+            }
+        </style>
     </head>
     <body id="pageBegin">
         <header id="header">
@@ -20,26 +51,43 @@
                 </button>
             </div>
         </header>
-        <div class="menues" id="hamburgerMenues">
-            <div>
-                <div class="accountDisplayMini">
-                    <img src="users[${accDisFavicon}][id].png">
-                </div>
-                <h2>メニュー</h2>
-                <button class="aMenuLink">競馬総合テスト対策</button>
-                <br>
-                <button class="aMenuLink" onclick="goToLink('./bakenGenerator/')">馬券ジェネレーター</button>
-                <br>
-                <button class="aMenuLink" onclick="goToLink('https://ryz-1331f.github.io/public/keiba/accounts/assignment.html')">権限制御</button>
-            </div>
-        </div>
+        <div class="menues" id="hamburgerMenues"></div>
         <div class="mainContents">
+            <h1>ようこそ</h1>
             <div class="accountDisplay" id="accountDisplay">
-                <div id="accountIcon"></div>
+                <div class="accountIcon" id="accountIcon"></div>
                 <h2 id="accountName"></h2>
             </div>
+            <p style="font-size:10px;">このサイトではユーザ自身での情報の変更はできません</p>
+            <h2>直近の成績</h2>
+            <div class="detailResultOfLastestExam">
+                <h4>競馬総合 対策問題</h4>
+                <h6>点数 : </h6>
+                <p id="lastestP"></p>
+                <br>
+                <h6>偏差値 : </h6>
+                <p id="lastestS"></p>
+                <br>
+                <h6>コメント : </h6>
+                <p id="lastestC"></p>
+            </div>
+            <br>
+            <button onclick="logout()" class="aMenuLink" style="width:100%;">ログアウトする</button>
         </div>
-        <script src=""></script>
-        <script src="../../assets/js/hamburgerMenues.js"></script>
+        <script src="/public/assets/js/hamburgerMenues.js"></script>
+        <script>
+            document.getElementById('lastestP').innerText = score[currentUserID]?.["ksTaiP"] + "点 / " + maximum["ksTaiP"] + "点"
+            document.getElementById('lastestS').innerText = score[currentUserID]?.["ksTaiS"]
+            document.getElementById('lastestC').innerText = comments[currentUserID]?.["ksTai"]
+
+            document.getElementById('accountIcon').innerHTML = `<img class="accDisFav" src="/public/keiba/accounts/userData/icon/${currentUserID}.jpeg">`
+            document.getElementById('accountName').innerText = `${users[currentUserID]["ja_name_second"]} ${users[currentUserID]["ja_name_top"]}`
+
+            function logout() {
+                localStorage.removeItem('userID')
+                alert("ログアウトしました")
+                location.reload()
+            }
+        </script>
     </body>
 </html>

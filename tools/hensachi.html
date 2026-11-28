@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <title>偏差値</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+    </head>
+    <body>
+        <h1>偏差値計算</h1>
+        <input type="text" id="inputBox" placeholder="例: 40, 50, 60, 70, 80">
+        <button onclick="get()">実行</button>
+        <p id="result"></p>
+        
+    </body>
+    <script>
+        function get() {
+            const input = document.getElementById('inputBox');
+            const rawText = input.value; // 例: "40, 50, 60, 70, 80"
+
+            const numberArray = rawText
+              .split(",")
+              .map((s) => s.trim())
+              .filter((s) => s !== "")
+              .map((s) => Number(s))
+              .filter((n) => !Number.isNaN(n));
+
+            // 偏差値を計算する関数（scores: 数値の配列, target: 偏差値を出したい得点）
+            function calcDeviation(scores, target) {
+              if (scores.length === 0) return null;
+            
+              // 1. 平均点
+              const mean = scores.reduce((sum, val) => sum + val, 0) / scores.length;
+            
+              // 2. 分散と標準偏差（母標準偏差）
+              const variance =
+                scores.reduce((sum, val) => sum + (val - mean) ** 2, 0) / scores.length;
+              const stdDev = Math.sqrt(variance);
+            
+              // 全員同じ点数などで標準偏差が 0 の場合は偏差値 50 とする
+              if (stdDev === 0) return 50;
+            
+              // 3. 偏差値 = 50 + 10 * (得点 - 平均点) / 標準偏差
+              return 50 + (10 * (target - mean)) / stdDev;
+            }
+
+            // 配列内の各要素ごとの偏差値を計算し、小数点第3位までに丸める
+            const deviations = numberArray.map((score) => {
+              const dev = calcDeviation(numberArray, score);
+              return dev.toFixed(2);
+            });
+
+            console.log("各要素の偏差値:", deviations);
+
+            // 改行コード(\n)で結合して表示
+            document.getElementById('result').innerText = deviations.join('\n');
+        }
+    </script>
+</html>

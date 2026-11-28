@@ -37,10 +37,11 @@
 
 .menues {
     position:fixed;
-    margin:1rem;
+    margin:-1rem;
+    margin-top:1rem;
     width:230px ;
     height:auto;
-    background:#e9e9e9;
+    background:#f0f0f0;
     padding:10px;
     display:flex;
     justify-content: center;
@@ -56,6 +57,8 @@
         visibility 0.4s;
     z-index:99;
     opacity:0;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
 
 }
 .menues.is-active {
@@ -82,20 +85,27 @@ header > :first-child,
 .header-title {
     flex: 1; /* タイトルエリアを限界まで横に広げることで、ボタンを右端に押し出します */
 }
-.accDisFav {
+.accDisFavTip {
     height: 40px;
     width: 40px;
     margin-right: 20px;
     border-radius: 20px;
 }
-.accountDisplayH {
+.accountDisplayTip {
     display: flex;
     height:50px;
     width:auto;
+    max-width:85%;
     align-items: center;
     /*justify-content: center;*/
     background:#fff;
     padding: 5px;
     padding-left:10px;
-    border-radius: 20px;
+    border-radius: 30px;
+}
+.accountDisplayTip:active {
+    background:#ccc;
+}
+body {
+    overscroll-behavior: contain;
 }

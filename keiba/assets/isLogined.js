@@ -10,5 +10,6 @@ let isGiven = localStorage.getItem("userID") !== null
 //    alert("権限が付与されていないため、権限付与ページに遷移します")
 //    location.href = (`${baseLink}?from=${nowLink}`)
 //}
-const currentUserID = users[userID]?.[id]
+const userID  = localStorage.getItem('userID')
+const currentUserID = users[userID]?.["id"]
 const currentUserName = users[userID]?.["ja_name"]

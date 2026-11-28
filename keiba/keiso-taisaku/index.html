@@ -8,8 +8,9 @@
         <link rel="stylesheet" href="../../assets/css/default.css">
         <link rel="stylesheet" href="../../assets/css/hamburgerMenu.css">
         <link rel="stylesheet" href="./index.css">
-        <script src="../accounts/users.js"></script>
-        <script src="../assets/isLogined.js"></script>
+        <script src="/public/keiba/accounts/users.js"></script>
+        <script src="/public/keiba/assets/isLogined.js"></script>
+        <script src="/public/keiba/assets/bf.js"></script>
     </head>
     <body>
         <header id="header">
@@ -20,16 +21,7 @@
                 <span class="bar"></span>
             </button>
         </header>
-        <div class="menues" id="hamburgerMenues">
-            <div>
-                <h2>メニュー</h2>
-                <button class="aMenuLink">競馬総合テスト対策</button>
-                <br>
-                <button class="aMenuLink" onclick="goToLink('../bakenGenerator/')">馬券ジェネレーター</button>
-                <br>
-                <button class="aMenuLink" onclick="goToLink('.https://ryz-1331f.github.io/public/keiba/accounts/assignment.html')">権限制御</button>  
-            </div>
-        </div>
+        <div class="menues" id="hamburgerMenues"></div>
         <div class="dialogParent">
             <div class="dialogs" id="dialog001">
                 <div>
@@ -82,8 +74,7 @@
             <button class="selector" style="width:200px; background:#acf;" onclick="check()">確認画面へ</button>
             <p id="warningMessage"></p>
         </div>
-        <script src="../../assets/js/hamburgerMenues.js"></script>
-        <script src="../assets/bf.js"></script>
+        <script src="/public/assets/js/hamburgerMenues.js"></script>
         <script src="./index.js"></script>
     </body>
 </html>
