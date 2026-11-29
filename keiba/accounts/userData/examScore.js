@@ -1,12 +1,12 @@
 const score = {
-    "0331":{ksTaiP:"686.5"  ,ksTaiS:"47.55"  },
-    "0317":{ksTaiP:"no data",ksTaiS:"no data"},
-    "0806":{ksTaiP:"892.45" ,ksTaiS:"52.14"  },
-    "0813":{ksTaiP:"-"      ,ksTaiS:"-"      },
-    "0830":{ksTaiP:"no data",ksTaiS:"no data"},
-    "1119":{ksTaiP:"1304.35",ksTaiS:"61.33"  },
-    "1127":{ksTaiP:"0"      ,ksTaiS:"32.24"  },
-    "1229":{ksTaiP:"1098.4 ",ksTaiS:"56.74"  },
+    "0331":{ksTaiP:"686.5"  ,ksTaiS:"47.55"  ,ksTaiR:"5"      },
+    "0317":{ksTaiP:"no data",ksTaiS:"no data",ksTaiR:"no data"},
+    "0806":{ksTaiP:"892.45" ,ksTaiS:"52.14"  ,ksTaiR:"6.5"    },
+    "0813":{ksTaiP:"-"      ,ksTaiS:"-"      ,ksTaiR:"-"      },
+    "0830":{ksTaiP:"no data",ksTaiS:"no data",ksTaiR:"no data"},
+    "1119":{ksTaiP:"1304.35",ksTaiS:"61.33"  ,ksTaiR:"9.5"    },
+    "1127":{ksTaiP:"0"      ,ksTaiS:"32.24"  ,ksTaiR:"0"      },
+    "1229":{ksTaiP:"1098.4 ",ksTaiS:"56.74"  ,ksTaiR:"8"      },
 };
 
 const comments = {
@@ -21,5 +21,6 @@ const comments = {
 }
 
 const maximum = {
-    ksTaiP:"3020.6"
+    ksTaiP:"3020.6",
+    ksTaiR:"22"
 }

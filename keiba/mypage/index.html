@@ -62,13 +62,15 @@
             <h2>直近の成績</h2>
             <div class="detailResultOfLastestExam">
                 <h4>競馬総合 対策問題</h4>
-                <h6>点数 : </h6>
+                <h6>点数 :</h6>
                 <p id="lastestP"></p>
+                <h6>正解の問題数 :</h6>
+                <p id="lastestR"></p>
                 <br>
-                <h6>偏差値 : </h6>
+                <h6>偏差値 :</h6>
                 <p id="lastestS"></p>
                 <br>
-                <h6>コメント : </h6>
+                <h6>コメント :</h6>
                 <p id="lastestC"></p>
             </div>
             <br>
@@ -76,9 +78,10 @@
         </div>
         <script src="/public/assets/js/hamburgerMenues.js"></script>
         <script>
-            document.getElementById('lastestP').innerText = score[currentUserID]?.["ksTaiP"] + "点 / " + maximum["ksTaiP"] + "点"
+            document.getElementById('lastestP').innerText = score[currentUserID]?.["ksTaiP"] + "点 / " + maximum?.["ksTaiP"] + "点"
             document.getElementById('lastestS').innerText = score[currentUserID]?.["ksTaiS"]
             document.getElementById('lastestC').innerText = comments[currentUserID]?.["ksTai"]
+            document.getElementById('lastestR').innerText = score[currentUserID]?.["ksTaiR"] + "点 / " + maximum?.["ksTaiR"] + "点"
 
             document.getElementById('accountIcon').innerHTML = `<img class="accDisFav" src="/public/keiba/accounts/userData/icon/${currentUserID}.jpeg">`
             document.getElementById('accountName').innerText = `${users[currentUserID]["ja_name_second"]} ${users[currentUserID]["ja_name_top"]}`
