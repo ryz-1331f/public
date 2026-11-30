@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+        <title>試験の成績</title>
+        <link rel="stylesheet" href="/public/assets/css/default.css">
+        <link rel="stylesheet" href="/public/keiba/assets/examScore.css">
+        <link rel="stylesheet" href="/public/assets/css/hamburgerMenu.css">
+        <script src="/public/keiba/accounts/users.js"></script>
+        <script src="/public/keiba/assets/bf.js"></script>
+        <script src="/public/keiba/assets/isLogined.js?p=101"></script>
+        <script src="/public/keiba/accounts/userData/examScore.js"></script>
+        <style></style>
+    </head>
+    <body id="pageBegin">
+        <header id="header">
+            <h1>試験の詳細</h1>
+            <div class="openerBtn" onclick="menuHideToggle()">
+                <button class="openerBtn openBtnBorder" id="menuToggleBtn">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </header>
+        <div class="menues" id="hamburgerMenues"></div>
+        <div class="mainContents">
+            <div style="display:flex;">
+                <select id="examRound">
+                    <option value="ksTai-1" selected>第1回 競馬総合対策問題</option>
+                </select>
+                <button onclick="examRoundConf()">決定</button>
+            </div>
+            <div class="detailResultOfLastestExam">
+                <h4 id="examRoundName"></h4>
+                <h6>受験者数 :</h6>
+                <p id="NOExaminee"> </p>
+                <h6>平均点 :</h6>
+                <p id="averageP"> </p>
+                <h6>平均正答問題数 :</h6>
+                <p id="averageR"> </p>
+                <h6>あなたの点数 :</h6>
+                <p id="ownP"> </p>
+                <h6>あなたの正答数 :</h6>
+                <p id="ownR"> </p>
+                <h6>あなたの偏差値 :</h6>
+                <p id="ownS"> </p>
+                <h6>コメント :</h6>
+                <p id="comment"> </p>
+            </div>
+        </div>
+        <script>
+            document.getElementById('').innerText
+        </script>
+        <script src="/public/assets/js/hamburgerMenues.js"></script>
+    </body>
+</html>

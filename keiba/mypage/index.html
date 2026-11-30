@@ -7,6 +7,7 @@
         <meta name="viewport" content="width=device-Width,initial-scale=1.0,user-scalable=no">
         <link rel="stylesheet" href="/public/assets/css/default.css">
         <link rel="stylesheet" href="/public/assets/css/hamburgerMenu.css">
+        <link rel="stylesheet" href="/public/keiba/assets/examScore.css">
         <script src="/public/keiba/accounts/users.js"></script>
         <script src="/public/keiba/assets/bf.js"></script>
         <script src="/public/keiba/assets/isLogined.js?p=101"></script>
@@ -29,14 +30,6 @@
                 width: 80px;
                 margin-right: 20px;
                 border-radius: 40px;
-            }
-            .detailResultOfLastestExam {
-                background:#eee;
-                padding:0.3rem;
-                padding-left:1rem;
-                padding-right:1.5rem;
-                border-radius:30px;
-
             }
         </style>
     </head>
@@ -64,7 +57,7 @@
                 <h4>競馬総合 対策問題</h4>
                 <h6>点数 :</h6>
                 <p id="lastestP"></p>
-                <h6>正解の問題数 :</h6>
+                <h6>正答数 :</h6>
                 <p id="lastestR"></p>
                 <br>
                 <h6>偏差値 :</h6>
@@ -78,10 +71,10 @@
         </div>
         <script src="/public/assets/js/hamburgerMenues.js"></script>
         <script>
-            document.getElementById('lastestP').innerText = score[currentUserID]?.["ksTaiP"] + "点 / " + maximum?.["ksTaiP"] + "点"
-            document.getElementById('lastestS').innerText = score[currentUserID]?.["ksTaiS"]
-            document.getElementById('lastestC').innerText = comments[currentUserID]?.["ksTai"]
-            document.getElementById('lastestR').innerText = score[currentUserID]?.["ksTaiR"] + "点 / " + maximum?.["ksTaiR"] + "点"
+            document.getElementById('lastestP').innerText = score[currentUserID]?.["ksTaiP-1"] + "点 / " + maximum?.["ksTaiP-1"] + "点"
+            document.getElementById('lastestS').innerText = score[currentUserID]?.["ksTaiS-1"]
+            document.getElementById('lastestC').innerText = comments[currentUserID]?.["ksTai-1"]
+            document.getElementById('lastestR').innerText = score[currentUserID]?.["ksTaiR-1"] + "点 / " + maximum?.["ksTaiR-1"] + "点"
 
             document.getElementById('accountIcon').innerHTML = `<img class="accDisFav" src="/public/keiba/accounts/userData/icon/${currentUserID}.jpeg">`
             document.getElementById('accountName').innerText = `${users[currentUserID]["ja_name_second"]} ${users[currentUserID]["ja_name_top"]}`
