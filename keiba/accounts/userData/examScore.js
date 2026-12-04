@@ -26,9 +26,19 @@ const maximum = {
 };
 
 const NOExaminees = {
-    "ksTaiP-1":"5"
+    "ksTai-1":"5"
 }
 
 const detailsOfExams = {
-    "ksTaiP-1":{}
+    "ksTai-1":{
+        "examID":"ksTai-1",
+        "examName":"競馬総合対策問題1",
+        "maximum":{
+            "ksTaiP-1":"3020.6",
+            "ksTaiR-1":"22"
+        }
+    }
 }
+const examName = "競馬総合対策問題1"
+const examID = "ksTai-1"
+
